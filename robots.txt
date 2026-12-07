@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://souvik7407.github.io/DDUTSAV/sitemap.xml

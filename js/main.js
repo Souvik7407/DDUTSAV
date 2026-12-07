@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initArtistSlider();
   initCommitteeMembers();
   initMessageTabs();
+  initNoticesBoards();
   initGallery();
   initContactForm();
 });
@@ -50,7 +51,7 @@ function initForestParticles() {
     const duration = 13 + Math.random() * 12;
     const delay = -Math.random() * 15;
     const size = 14 + Math.random() * 14;
-    const hue = i % 2 === 0 ? '#10b981' : '#f59e0b';
+    const hue = i % 2 === 0 ? '#f97316' : '#f59e0b';
 
     leaf.style.left = `${left}%`;
     leaf.style.animationDuration = `${duration}s`;
@@ -133,7 +134,7 @@ function createPortraitSvgDataUri(initials, bgColor, accentColor, isFemale = fal
       <defs>
         <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="${bgColor}"/>
-          <stop offset="100%" stop-color="#05160e"/>
+          <stop offset="100%" stop-color="#431407"/>
         </linearGradient>
       </defs>
       <rect width="120" height="120" fill="url(#g)"/>
@@ -142,7 +143,7 @@ function createPortraitSvgDataUri(initials, bgColor, accentColor, isFemale = fal
       <circle cx="60" cy="50" r="18" fill="#f3c6a5"/>
       <path d="M24 114 C28 84, 92 84, 96 114 Z" fill="${accentColor}" opacity="0.9"/>
       <path d="M44 88 L60 112 L76 88" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.7"/>
-      <rect x="6" y="88" width="108" height="24" rx="6" fill="rgba(5,22,14,0.82)"/>
+      <rect x="6" y="88" width="108" height="24" rx="6" fill="rgba(67,20,7,0.86)"/>
       <text x="60" y="105" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#fde68a">${initials}</text>
     </svg>
   `.trim();
@@ -152,9 +153,9 @@ function createPortraitSvgDataUri(initials, bgColor, accentColor, isFemale = fal
 function initDignitaryPortraits() {
   const dignitaryMap = {
     cm: { initials: 'SA • CM', bg: '#c2410c', accent: '#fbbf24', female: false },
-    mp: { initials: 'MP • APD', bg: '#92400e', accent: '#fbbf24', female: false },
-    mla: { initials: 'MLA • APD', bg: '#0f766e', accent: '#34d399', female: false },
-    dm: { initials: 'DM • IAS', bg: '#14532d', accent: '#4ade80', female: true }
+    mp: { initials: 'MP • APD', bg: '#ea580c', accent: '#fde047', female: false },
+    mla: { initials: 'MLA • APD', bg: '#9a3412', accent: '#fb923c', female: false },
+    dm: { initials: 'DM • IAS', bg: '#b45309', accent: '#fde68a', female: true }
   };
 
   document.querySelectorAll('.portrait-img').forEach((img) => {
@@ -387,14 +388,14 @@ function initArtistSlider() {
    5. ORGANIZING COMMITTEE MEMBERS (WITH IMAGES & POSTS)
    -------------------------------------------------------------------------- */
 const COMMITTEE_MEMBERS = [
-  { name: '.......', post: 'Chief Patron & Chairman', dept: 'Dooars Utsav Governing Council', initials: 'CHAIR', bg: '#113b27', accent: '#f59e0b', female: false },
-  { name: '.......', post: 'President', dept: 'Central Organizing Committee', initials: 'PRES', bg: '#1e3a8a', accent: '#fbbf24', female: false },
-  { name: '.......', post: 'General Secretary', dept: 'Administration & Coordination', initials: 'GEN SEC', bg: '#7c2d12', accent: '#fb923c', female: false },
-  { name: '.......', post: 'Cultural Secretary', dept: 'Mul, Loko & Sishu Moncho', initials: 'CULT', bg: '#0f766e', accent: '#34d399', female: true },
-  { name: '.......', post: 'Vice President', dept: 'Tea Garden & Tribal Outreach', initials: 'VP', bg: '#14532d', accent: '#4ade80', female: false },
-  { name: '.......', post: 'Treasurer', dept: 'Finance & Stall Revenue', initials: 'TRES', bg: '#78350f', accent: '#fde68a', female: false },
-  { name: '.......', post: 'Lokomoncho Convener', dept: 'Indigenous Folk Heritage', initials: 'LOKO', bg: '#4c1d95', accent: '#c084fc', female: true },
-  { name: '.......', post: 'Media & Fairground Convener', dept: 'Press, Security & Eco-Zone', initials: 'MEDIA', bg: '#064e3b', accent: '#34d399', female: false }
+  { name: '.......', post: 'Chief Patron & Chairman', dept: 'Dooars Utsav Governing Council', initials: 'CHAIR', bg: '#c2410c', accent: '#fde047', female: false },
+  { name: '.......', post: 'President', dept: 'Central Organizing Committee', initials: 'PRES', bg: '#ea580c', accent: '#fbbf24', female: false },
+  { name: '.......', post: 'General Secretary', dept: 'Administration & Coordination', initials: 'GEN SEC', bg: '#9a3412', accent: '#fb923c', female: false },
+  { name: '.......', post: 'Cultural Secretary', dept: 'Mul, Loko & Sishu Moncho', initials: 'CULT', bg: '#d97706', accent: '#fde68a', female: true },
+  { name: '.......', post: 'Vice President', dept: 'Tea Garden & Tribal Outreach', initials: 'VP', bg: '#b45309', accent: '#fbbf24', female: false },
+  { name: '.......', post: 'Treasurer', dept: 'Finance & Stall Revenue', initials: 'TRES', bg: '#7c2d12', accent: '#fde68a', female: false },
+  { name: '.......', post: 'Lokomoncho Convener', dept: 'Indigenous Folk Heritage', initials: 'LOKO', bg: '#c2410c', accent: '#fed7aa', female: true },
+  { name: '.......', post: 'Media & Fairground Convener', dept: 'Press, Security & Eco-Zone', initials: 'MEDIA', bg: '#9a3412', accent: '#fde047', female: false }
 ];
 
 function initCommitteeMembers() {
@@ -418,12 +419,47 @@ function initCommitteeMembers() {
 }
 
 /* --------------------------------------------------------------------------
-   6. OFFICIAL MESSAGE TABS FILTER
+   6. OFFICIAL MESSAGE TABS & CONTINUOUS LEFT-TO-RIGHT SLIDER
    -------------------------------------------------------------------------- */
 function initMessageTabs() {
   const tabsWrap = document.getElementById('messageTabs');
-  const cards = document.querySelectorAll('.message-card');
-  if (!tabsWrap || !cards.length) return;
+  const grid = document.getElementById('messagesGrid');
+  if (!tabsWrap || !grid) return;
+
+  const originalCards = Array.from(grid.querySelectorAll('.message-card'));
+  if (!originalCards.length) return;
+
+  function renderSlidingAll() {
+    grid.innerHTML = '';
+    grid.classList.add('is-sliding');
+    grid.classList.remove('is-single');
+
+    originalCards.forEach((card) => {
+      card.classList.remove('is-hidden');
+      grid.appendChild(card);
+    });
+
+    // Duplicate cards once for seamless infinite left-to-right marquee loop
+    originalCards.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.dataset.clone = 'true';
+      grid.appendChild(clone);
+    });
+  }
+
+  function renderFilteredSingle(target) {
+    grid.innerHTML = '';
+    grid.classList.remove('is-sliding');
+    grid.classList.add('is-single');
+
+    originalCards.forEach((card) => {
+      if (card.dataset.msg === target) {
+        card.classList.remove('is-hidden');
+        grid.appendChild(card);
+      }
+    });
+  }
 
   tabsWrap.addEventListener('click', (e) => {
     const btn = e.target.closest('.msg-tab');
@@ -433,49 +469,76 @@ function initMessageTabs() {
     tabsWrap.querySelectorAll('.msg-tab').forEach((t) => t.classList.remove('active'));
     btn.classList.add('active');
 
-    cards.forEach((card) => {
-      const show = target === 'all' || card.dataset.msg === target;
-      card.classList.toggle('is-hidden', !show);
-    });
+    if (target === 'all') {
+      renderSlidingAll();
+    } else {
+      renderFilteredSingle(target);
+    }
   });
+
+  // Start immediately in continuous left-to-right sliding mode
+  renderSlidingAll();
 }
 
 /* --------------------------------------------------------------------------
-   7. GALLERY FILTER & LIGHTBOX MODAL
+   7. GALLERY CONTINUOUS SLIDER, FILTER & LIGHTBOX MODAL
    -------------------------------------------------------------------------- */
 function initGallery() {
   const filters = document.getElementById('galleryFilters');
-  const items = document.querySelectorAll('.gallery-item');
+  const grid = document.getElementById('galleryGrid');
   const modal = document.getElementById('lightboxModal');
   const modalImg = document.getElementById('lightboxImg');
   const modalCap = document.getElementById('lightboxCaption');
   const closeBtn = document.getElementById('lightboxClose');
+  if (!grid) return;
+
+  const originalItems = Array.from(grid.querySelectorAll('.gallery-item'));
+  if (!originalItems.length) return;
+
+  function renderGalleryTrack(cat) {
+    const matching = originalItems.filter((item) => cat === 'all' || item.dataset.cat === cat);
+    grid.innerHTML = '';
+
+    if (matching.length > 1) {
+      grid.classList.add('is-sliding');
+      grid.classList.remove('is-single');
+      matching.forEach((item) => grid.appendChild(item));
+      matching.forEach((item) => {
+        const clone = item.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.dataset.clone = 'true';
+        grid.appendChild(clone);
+      });
+    } else {
+      grid.classList.remove('is-sliding');
+      grid.classList.add('is-single');
+      matching.forEach((item) => grid.appendChild(item));
+    }
+  }
 
   filters?.addEventListener('click', (e) => {
     const btn = e.target.closest('.filter-btn');
     if (!btn) return;
-    const cat = btn.dataset.filter;
+    const cat = btn.dataset.filter || 'all';
     filters.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
     btn.classList.add('active');
-
-    items.forEach((item) => {
-      const show = cat === 'all' || item.dataset.cat === cat;
-      item.classList.toggle('is-hidden', !show);
-    });
+    renderGalleryTrack(cat);
   });
 
-  items.forEach((item) => {
-    item.addEventListener('click', () => {
-      const img = item.querySelector('img');
-      const cap = item.querySelector('figcaption span');
-      if (!modal || !modalImg || !img) return;
-      modalImg.src = img.src;
-      modalImg.alt = img.alt;
-      modalCap.textContent = cap ? cap.textContent : img.alt;
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-    });
+  grid.addEventListener('click', (e) => {
+    const item = e.target.closest('.gallery-item');
+    if (!item) return;
+    const img = item.querySelector('img');
+    const cap = item.querySelector('figcaption span');
+    if (!modal || !modalImg || !img) return;
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+    modalCap.textContent = cap ? cap.textContent : img.alt;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
   });
+
+  renderGalleryTrack('all');
 
   const closeModal = () => {
     if (!modal) return;
@@ -507,4 +570,81 @@ function initContactForm() {
     feedback.textContent = `Thank you, ${name}! Your "${topic}" message has been recorded for the Dooars Utsav 2027 Desk at Alipurduar.`;
     form.reset();
   });
+}
+
+/* --------------------------------------------------------------------------
+   9. LATEST 4 NOTICES (index.html) & FULL SEQUENTIAL ARCHIVE (notice.html)
+   -------------------------------------------------------------------------- */
+function initNoticesBoards() {
+  const notices = window.DOOARS_NOTICES || [];
+  if (!notices.length || typeof createNoticeRowElement !== 'function') return;
+
+  const latestThreshold = notices.length >= 4 ? notices[notices.length - 4].seq : 1;
+
+  // Home page: display ONLY the latest 4 notices
+  const latestBoard = document.getElementById('latestNoticesBoard');
+  if (latestBoard) {
+    latestBoard.innerHTML = '';
+    const latestFour = notices.slice(-4).reverse();
+    latestFour.forEach((item) => {
+      latestBoard.appendChild(createNoticeRowElement(item, latestThreshold));
+    });
+  }
+
+  // Dedicated notice.html page: display ALL notices in sequential order
+  const archiveBoard = document.getElementById('allNoticesBoard');
+  if (!archiveBoard) return;
+
+  const searchInput = document.getElementById('noticeSearch');
+  const filterWrap = document.getElementById('noticeFilterPills');
+  const orderToggle = document.getElementById('noticeOrderToggle');
+  const countStatus = document.getElementById('noticeCountStatus');
+
+  let activeCat = 'all';
+  let ascending = true; // Sequential #01 -> #08 by default
+
+  function renderArchive() {
+    const query = (searchInput?.value || '').trim().toLowerCase();
+    const sorted = ascending ? [...notices].sort((a, b) => a.seq - b.seq) : [...notices].sort((a, b) => b.seq - a.seq);
+
+    const filtered = sorted.filter((item) => {
+      const catOk = activeCat === 'all' || item.category === activeCat;
+      const hay = `${item.code} ${item.title} ${item.summary} ${item.tag} ${item.date}`.toLowerCase();
+      const queryOk = !query || hay.includes(query);
+      return catOk && queryOk;
+    });
+
+    archiveBoard.innerHTML = '';
+    if (!filtered.length) {
+      archiveBoard.innerHTML = '<p class="notice-empty">No notices match your current filter or search query.</p>';
+    } else {
+      filtered.forEach((item) => archiveBoard.appendChild(createNoticeRowElement(item, latestThreshold)));
+    }
+
+    if (countStatus) {
+      const dirLabel = ascending ? 'Sequential (#01 → #08)' : 'Latest First (#08 → #01)';
+      countStatus.textContent = `Showing ${filtered.length} of ${notices.length} official notices • ${dirLabel}`;
+    }
+  }
+
+  filterWrap?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    activeCat = btn.dataset.cat || 'all';
+    filterWrap.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderArchive();
+  });
+
+  searchInput?.addEventListener('input', renderArchive);
+
+  orderToggle?.addEventListener('click', () => {
+    ascending = !ascending;
+    orderToggle.textContent = ascending
+      ? 'Order: Sequential (#01 → #08)'
+      : 'Order: Latest First (#08 → #01)';
+    renderArchive();
+  });
+
+  renderArchive();
 }
