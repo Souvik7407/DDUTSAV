@@ -1,97 +1,59 @@
 /* ==========================================================================
-   DOOARS UTSAV 2027 — SEQUENTIAL OFFICIAL NOTICES ARCHIVE
-   Add new notices in sequential order at the bottom of DOOARS_NOTICES.
+   DOOARS UTSAV 2027 — SEQUENTIAL OFFICIAL NOTICES & FORMS ARCHIVE
+   Each notice headline directly reflects the official PDF document name.
    index.html automatically shows ONLY the latest 4; notice.html shows ALL.
    ========================================================================== */
 
 window.DOOARS_NOTICES = [
   {
     seq: 1,
-    code: 'Notice #01',
-    tag: 'ADMINISTRATION',
-    tagClass: 'advisory',
-    category: 'administration',
-    date: '20 Nov 2026',
-    title: 'Central Organizing Committee & Sub-Committee Coordination Schedule',
-    summary: 'Schedule of Stage, Stall, Security, and Hospitality sub-committee meetings at Utsav Bhavan, Alipurduar.',
-    pdf: 'assets/notices/notice-05-committee-circular-2027.pdf'
+    tag: 'MAIN STAGE',
+    tagClass: 'urgent',
+    category: 'cultural',
+    date: 'Last Date: 17 Dec 2026',
+    title: 'Dooars Utsav - 2027 Cultural Competition (Main Stage) — Participation Form',
+    summary: 'Form Sl. No. 0169 • Song, Dance, Instrument & Art/Painting Competition at Alipurduar Parade Ground (2nd Jan – 12th Jan 2027) • Contact: 8967328649 / 9434412134.',
+    pdf: 'assets/notices/Dooars-Utsav-2027-Cultural-Competition-Main-Stage-Participation-Form.pdf'
   },
   {
     seq: 2,
-    code: 'Notice #02',
-    tag: 'VOLUNTEERS',
+    tag: 'LOK MANCH',
     tagClass: 'cultural',
-    category: 'administration',
-    date: '24 Nov 2026',
-    title: 'Eco-Volunteer & Fairground Marshal Enrollment Notice 2027',
-    summary: 'College students and NSS/NCC volunteers from Alipurduar and Dooars invited to register for green fairground duty.',
-    pdf: 'assets/notices/notice-06-volunteer-registration-2027.pdf'
+    category: 'cultural',
+    date: 'Last Date: 17 Dec 2026',
+    title: 'Dooars Utsav - 2027 Cultural Competition (Lok Manch) — Participation Form',
+    summary: 'Form Sl. No. 0250 • Folk Song, Folk Dance & Solo Poetry Recitation in Regional Language (বিভাগ ক, খ ও গ) • Contact: 9933627310 / 6295697529.',
+    pdf: 'assets/notices/Dooars-Utsav-2027-Cultural-Competition-Lok-Manch-Participation-Form.pdf'
   },
   {
     seq: 3,
-    code: 'Notice #03',
-    tag: 'SISHU MONCHO',
-    tagClass: 'cultural',
+    tag: 'SHISHU MANCH',
+    tagClass: 'advisory',
     category: 'cultural',
-    date: '26 Nov 2026',
-    title: 'Sishu Moncho Sit & Draw, Wildlife Quiz & Recitation Guidelines',
-    summary: 'Group A, B, and C school competition rules and registration dates for Alipurduar district students.',
-    pdf: 'assets/notices/notice-07-sishu-moncho-competition-2027.pdf'
+    date: 'Last Date: 17 Dec 2026',
+    title: 'Dooars Utsav - 2027 Cultural Competition (Shishu Manch) — Participation Form',
+    summary: 'Form Sl. No. 1128 • বকুল, কিংশুক ও সরোজ বিভাগে সংগীত, নৃত্য, আবৃত্তি, অঙ্কন, যন্ত্র সংগীত, অনু নাটক, যেমন খুশি তেমন সাজো ও হস্তশিল্প প্রতিযোগিতা।',
+    pdf: 'assets/notices/Dooars-Utsav-2027-Cultural-Competition-Shishu-Manch-Participation-Form.pdf'
   },
   {
     seq: 4,
-    code: 'Notice #04',
-    tag: 'PUBLICATION',
-    tagClass: 'souvenir',
-    category: 'publication',
-    date: '28 Nov 2026',
-    title: 'Call for Articles & Photos — Dooars Utsav Smaranika 2027',
-    summary: 'Submission rules for writers, wildlife photographers, and historians documenting Dooars culture and ecology.',
-    pdf: 'assets/notices/notice-04-souvenir-publication-call.pdf'
+    tag: 'AUCTION • EXPO',
+    tagClass: 'urgent',
+    category: 'administration',
+    date: 'Date: 05 Dec 2026',
+    title: 'Notice Inviting Auction for EXPO (21st Dooars Utsav 2027)',
+    summary: 'Memo No: DUS/26-27/001 • Organizing of EXPO Mela (2,40,000 sq ft) at Parade Ground, Alipurduar • Base Price: Rs. 70,00,000/- • Security Deposit: Rs. 7,00,000/- • Last Date of Dropping Bid: 09 Dec 2026 (up to 3:00 PM).',
+    pdf: 'assets/notices/Notice-Inviting-Auction-For-Expo-2027.pdf'
   },
   {
     seq: 5,
-    code: 'Notice #05',
-    tag: 'TRAFFIC & SAFETY',
-    tagClass: 'advisory',
-    category: 'administration',
-    date: '01 Dec 2026',
-    title: 'Traffic Regulation, Parking & Plastic-Free Fairground Advisory',
-    summary: 'Visitor parking zones, emergency medical booths, and eco-friendly compliance rules for 2nd Jan – 11th Jan 2027.',
-    pdf: 'assets/notices/notice-03-traffic-security-advisory.pdf'
-  },
-  {
-    seq: 6,
-    code: 'Notice #06',
-    tag: 'AUDITIONS',
+    tag: 'GUIDELINES',
     tagClass: 'cultural',
     category: 'cultural',
-    date: '03 Dec 2026',
-    title: 'Lokomoncho & Sishu Moncho Cultural Audition Schedule',
-    summary: 'Registration guidelines for Rajbanshi, Adivasi, Nepali folk troupes, and school student performers across Dooars.',
-    pdf: 'assets/notices/notice-02-artist-audition-lokomoncho.pdf'
-  },
-  {
-    seq: 7,
-    code: 'Notice #07',
-    tag: 'STALL BOOKING',
-    tagClass: 'urgent',
-    category: 'stalls',
-    date: '05 Dec 2026',
-    title: 'Handicraft, SHG, Book Fair & Food Stall Allotment 2027',
-    summary: 'Application schedule, stall dimensions, and registration desk timings at Utsav Bhavan, Alipurduar (Last date: 20 Dec 2026).',
-    pdf: 'assets/notices/notice-01-stall-booking-2027.pdf'
-  },
-  {
-    seq: 8,
-    code: 'Notice #08',
-    tag: 'PRESS & MEDIA',
-    tagClass: 'urgent',
-    category: 'administration',
-    date: '07 Dec 2026',
-    title: 'Press Accreditation & Official Media Pass Issuance 2027',
-    summary: 'Print, electronic, and digital media journalists covering Dooars Utsav 2027 can apply for official passes by 28 Dec 2026.',
-    pdf: 'assets/notices/notice-08-press-media-accreditation-2027.pdf'
+    date: '2–12 Jan 2027',
+    title: 'Dooars Utsav 2027 Competition Guidelines (ডুয়ার্স উৎসব ২০২৭ প্রতিযোগিতার নিয়মাবলী)',
+    summary: 'মূল মঞ্চ, শিশু মঞ্চ ও লোক মঞ্চ প্রতিযোগিতার সম্পূর্ণ নিয়মাবলী, সময়কাল ও বয়সের সীমা (আলিপুরদুয়ার প্যারেড গ্রাউন্ড • ২রা – ১২ই জানুয়ারী ২০২৭)।',
+    pdf: 'assets/notices/Dooars-Utsav-2027-Competition-Guidelines.pdf'
   }
 ];
 
@@ -100,23 +62,28 @@ function createNoticeRowElement(item, latestThreshold) {
   article.className = 'notice-row';
   const seqLabel = String(item.seq).padStart(2, '0');
   const isLatest = typeof latestThreshold === 'number' && item.seq >= latestThreshold;
+  const mediaSrc = item.image || item.pdf;
+  const actionLabel = item.image ? 'View Image' : 'View PDF';
 
   article.innerHTML = `
     <div class="notice-meta">
       <div class="notice-seq-row">
-        <span class="notice-seq-pill">Seq #${seqLabel}</span>
-        ${isLatest ? '<span class="notice-new-pill">LATEST</span>' : ''}
+        <span class="notice-seq-pill">Notice #${seqLabel}</span>
+        ${isLatest ? '<span class="notice-new-pill">NEW</span>' : ''}
       </div>
-      <span class="notice-tag ${item.tagClass}">${item.tag}</span>
+      <span class="notice-tag ${item.tagClass || 'advisory'}">${item.tag}</span>
       <span class="notice-date">${item.date}</span>
     </div>
     <div class="notice-info">
-      <h3>${item.code}: ${item.title}</h3>
+      <div class="notice-headline-wrap">
+        <span class="notice-doc-badge" aria-hidden="true">PDF</span>
+        <h3>${item.title}</h3>
+      </div>
       <p>${item.summary}</p>
     </div>
     <div class="notice-actions">
-      <a href="${item.pdf}" target="_blank" rel="noopener" class="btn-pdf">View PDF</a>
-      <a href="${item.pdf}" download class="btn-pdf-outline">Download</a>
+      <a href="${mediaSrc}" target="_blank" rel="noopener" class="btn-pdf">${actionLabel}</a>
+      <a href="${mediaSrc}" download class="btn-pdf-outline">Download</a>
     </div>
   `;
   return article;

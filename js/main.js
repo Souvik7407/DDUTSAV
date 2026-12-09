@@ -6,13 +6,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initMobileNav();
   initForestParticles();
   initCountdown();
+  initWildlifeSlider();
   initDignitaryPortraits();
   initArtistSlider();
   initCommitteeMembers();
-  initMessageTabs();
   initNoticesBoards();
   initGallery();
-  initContactForm();
+  initPromoPopup();
 });
 
 /* --------------------------------------------------------------------------
@@ -77,9 +77,9 @@ function initCountdown() {
   const statusEl = document.getElementById('countdownStatus');
   if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
 
-  // Fair starts 2nd January 2027, 10:00 AM IST (+05:30) and runs 10 days (until 11th Jan 2027 night)
+  // Fair starts 2nd January 2027, 10:00 AM IST (+05:30) and runs 11 days (2nd – 12th Jan 2027)
   const startTime = new Date('2027-01-02T10:00:00+05:30').getTime();
-  const endTime = new Date('2027-01-11T23:00:00+05:30').getTime();
+  const endTime = new Date('2027-01-12T23:00:00+05:30').getTime();
 
   const pad = (n) => String(n).padStart(2, '0');
 
@@ -100,14 +100,14 @@ function initCountdown() {
       statusEl.textContent = 'Gate opens at Parade Ground, Alipurduar on 2nd January 2027!';
     } else if (now <= endTime) {
       const dayNumber = Math.min(
-        10,
+        11,
         Math.floor((now - startTime) / (1000 * 60 * 60 * 24)) + 1
       );
       daysEl.textContent = pad(dayNumber);
-      hoursEl.textContent = '10';
+      hoursEl.textContent = '11';
       minsEl.textContent = '00';
       secsEl.textContent = '00';
-      statusEl.textContent = `Dooars Utsav 2027 is LIVE now — Day ${dayNumber} of 10!`;
+      statusEl.textContent = `Dooars Utsav 2027 is LIVE now — Day ${dayNumber} of 11!`;
     } else {
       daysEl.textContent = '00';
       hoursEl.textContent = '00';
@@ -155,6 +155,8 @@ function initDignitaryPortraits() {
     cm: { initials: 'SA • CM', bg: '#c2410c', accent: '#fbbf24', female: false },
     mp: { initials: 'MP • APD', bg: '#ea580c', accent: '#fde047', female: false },
     mla: { initials: 'MLA • APD', bg: '#9a3412', accent: '#fb923c', female: false },
+    'manoj-oraon': { initials: 'MO • MIN', bg: '#b45309', accent: '#fde047', female: false },
+    'dipak-barman': { initials: 'DB • MIN', bg: '#ea580c', accent: '#fbbf24', female: false },
     dm: { initials: 'DM • IAS', bg: '#b45309', accent: '#fde68a', female: true }
   };
 
@@ -169,108 +171,123 @@ function initDignitaryPortraits() {
 }
 
 /* --------------------------------------------------------------------------
-   4. 10-DAY EVERYDAY ARTIST SLIDER (JAN 2 - JAN 11, 2027)
+   4. 11-DAY EVERYDAY ARTIST SLIDER (JAN 2 - JAN 12, 2027)
    -------------------------------------------------------------------------- */
 const ARTIST_LINEUP = [
   {
     day: 'Day 01',
     date: '02 January 2027 (Saturday)',
-    artist: 'Iman Chakraborty & Dooars Symphony',
-    genre: 'Inaugural Folk & Rabindra-Fusion Night',
+    artist: 'Nabonita Pal Chowdhury & Abhiraj Dasgupta',
+    genre: 'T-Series Official Artist & Actor & Singer',
     stage: 'Mul Moncho (Main Stage)',
     time: '6:30 PM – 10:00 PM',
-    image: 'assets/images/artist-singer.jpg',
-    desc: 'National Award-winning vocalist Iman Chakraborty opens Dooars Utsav 2027 with soulful Bengali folk and Rabindra-fusion accompanied by local bamboo flute maestros.'
+    image: 'assets/images/artists/day1-nabonita-abhiraj.jpg',
+    desc: 'Grand Opening Night featuring Nabonita Pal Chowdhury & Abhiraj Dasgupta. Popular Songs: “Tomar Jonno”, “Ami Tomar”.'
   },
   {
     day: 'Day 02',
     date: '03 January 2027 (Sunday)',
-    artist: 'Dohar Folk Collective & Rajbanshi Troupe',
-    genre: 'Bhawaiya, Dotara & North Bengal Soil Songs',
+    artist: 'North Bengal Night',
+    genre: 'A Musical Extravaganza of North Bengal',
     stage: 'Mul Moncho & Lokomoncho',
-    time: '6:00 PM – 9:45 PM',
-    image: 'assets/images/stage-loko.jpg',
-    desc: 'Celebrating the river songs of Torsa, Kaljani, and Sankosh with Dohar alongside Rajbanshi Bhawaiya artists and traditional Madol percussionists.'
+    time: '6:00 PM – 10:00 PM',
+    image: 'assets/images/artists/day2-north-bengal-night.jpg',
+    desc: 'Celebrating the vibrant musical heritage of North Bengal and Dooars — bringing Rajbanshi, Adivasi, Nepali, and regional artists together on one grand stage.'
   },
   {
     day: 'Day 03',
     date: '04 January 2027 (Monday)',
-    artist: 'Anupam Roy & The Band',
-    genre: 'Modern Bengali Acoustic & Indie Rock',
+    artist: 'Manasi Ghosh',
+    genre: 'Indian Idol 15 Winner – 2025',
     stage: 'Mul Moncho (Main Stage)',
     time: '7:00 PM – 10:15 PM',
-    image: 'assets/images/artist-band.jpg',
-    desc: 'Beloved singer-songwriter Anupam Roy brings chart-topping acoustic melodies and cinema classics to Parade Ground under the Alipurduar winter sky.'
+    image: 'assets/images/artists/day3-manasi-ghosh.jpg',
+    desc: 'Indian Idol 15 Winner (2025) Manasi Ghosh lights up Parade Ground, Alipurduar. Popular Song: “Raat Bhar”.'
   },
   {
     day: 'Day 04',
     date: '05 January 2027 (Tuesday)',
-    artist: 'Sishu Kalakar Sangha & Bhoomi Tribute',
-    genre: 'Children Cultural Gala & Earth Folk',
-    stage: 'Sishu Moncho & Mul Moncho',
-    time: '4:00 PM – 9:30 PM',
-    image: 'assets/images/stage-sishu.jpg',
-    desc: 'Special youth showcase featuring talented school performers on Sishu Moncho followed by an uplifting Earth-and-Forest folk concert on the main stage.'
+    artist: 'Sidhu (Cactus), Soumitra (Bhumi) & Anindya (ChandraBindu)',
+    genre: 'Iconic Bengali Band Legends Night',
+    stage: 'Mul Moncho (Main Stage)',
+    time: '6:30 PM – 10:30 PM',
+    image: 'assets/images/artists/day4-anindya.jpg',
+    images: [
+      { src: 'assets/images/artists/day4-sidhu.jpg', label: 'Sidhu (Cactus)' },
+      { src: 'assets/images/artists/day4-soumitra.jpg', label: 'Soumitra (Bhumi)' },
+      { src: 'assets/images/artists/day4-anindya.jpg', label: 'Anindya (ChandraBindu)' }
+    ],
+    desc: 'Three legends of Bangla bands — Sidhu (Cactus Band), Soumitra Ray (Bhumi Band), and Anindya Chatterjee (ChandraBindu Band). Popular Songs: “Moner Manush”, “Chander Pahar”.'
   },
   {
     day: 'Day 05',
     date: '06 January 2027 (Wednesday)',
-    artist: 'Fakira — The Baul Rock Ensemble',
-    genre: 'Mystic Baul & Contemporary Folk Fusion',
+    artist: 'Kavita Krishnamurthy',
+    genre: 'Mumbai Playback Singer',
     stage: 'Mul Moncho (Main Stage)',
-    time: '6:45 PM – 10:00 PM',
-    image: 'assets/images/stage-mul.jpg',
-    desc: 'High-energy Baul mysticism blended with contemporary electric riffs celebrating harmony, tea-garden life, and the spirit of Dooars.'
+    time: '7:00 PM – 10:15 PM',
+    image: 'assets/images/artists/day5-kavita.jpg',
+    desc: 'Legendary Padma Shri playback singer Kavita Krishnamurthy graces Dooars Utsav 2027. Popular Songs: “Hawa Hawai”, “Tu Hi Re”.'
   },
   {
     day: 'Day 06',
     date: '07 January 2027 (Thursday)',
-    artist: 'Somlata & The Aces',
-    genre: 'Bengali Pop, Film Hits & Soft Rock',
+    artist: 'Keka Ghoshal',
+    genre: 'Mumbai Playback Singer',
     stage: 'Mul Moncho (Main Stage)',
     time: '7:00 PM – 10:15 PM',
-    image: 'assets/images/artist-singer.jpg',
-    desc: 'Powerhouse vocalist Somlata Acharyya Chowdhury performs audience-favorite modern Bengali ballads and energetic stage anthems.'
+    image: 'assets/images/artists/day6-keka-ghoshal.jpg',
+    desc: 'Versatile Mumbai playback singer Keka Ghoshal performs live in Alipurduar. Popular Songs: “Chupke Chupke”, “Dilbar”.'
   },
   {
     day: 'Day 07',
     date: '08 January 2027 (Friday)',
-    artist: 'Buxa-Toto Cultural Conclave & Bhutan Troupe',
-    genre: 'Cross-Border Himalayan & Tribal Heritage',
-    stage: 'Lokomoncho & Mul Moncho',
-    time: '5:30 PM – 9:45 PM',
-    image: 'assets/images/stage-loko.jpg',
-    desc: 'A unique cultural bridge showcasing Toto, Mech, Rabha, Santhali, and visiting Bhutanese mask-dance performers celebrating Dooars brotherhood.'
+    artist: 'Hansraj Raghuwanshi',
+    genre: 'Mumbai Playback Singer & Devotional Folk Star',
+    stage: 'Mul Moncho (Main Stage)',
+    time: '7:00 PM – 10:30 PM',
+    image: 'assets/images/artists/day7-hansraj.jpg',
+    desc: 'Sensational singer Hansraj Raghuwanshi brings electrifying devotional and folk-fusion energy. Popular Songs: “Mera Bhola Hai Bhandari”, “Laagi Lagan”.'
   },
   {
     day: 'Day 08',
     date: '09 January 2027 (Saturday)',
-    artist: 'Nachiketa Chakraborty',
-    genre: 'Jibonmukhi Classics & Evergreen Hits',
+    artist: 'Jetshen Dohna Lama',
+    genre: 'Sa Re Ga Ma Pa Li’l Champs Winner – 2023',
     stage: 'Mul Moncho (Main Stage)',
-    time: '6:30 PM – 10:15 PM',
-    image: 'assets/images/stage-mul.jpg',
-    desc: 'Iconic Jibonmukhi maestro Nachiketa Chakraborty takes the Parade Ground stage for an unforgettable weekend evening of poetry, wit, and song.'
+    time: '6:30 PM – 10:00 PM',
+    image: 'assets/images/artists/day8-jetshen.jpg',
+    desc: 'Beloved Himalayan singing sensation and Sa Re Ga Ma Pa Li’l Champs (2023) winner Jetshen Dohna Lama performs live for Dooars.'
   },
   {
     day: 'Day 09',
     date: '10 January 2027 (Sunday)',
-    artist: 'Abhijeet Bhattacharya Live in Concert',
-    genre: 'Golden Bollywood & Bengali Mega Night',
+    artist: 'Aakanksha Sharma',
+    genre: 'Mumbai Playback Singer',
     stage: 'Mul Moncho (Main Stage)',
-    time: '7:00 PM – 10:30 PM',
-    image: 'assets/images/artist-band.jpg',
-    desc: 'Legendary playback singer Abhijeet Bhattacharya returns to delight thousands of visitors from across Alipurduar, Jalpaiguri, and Cooch Behar.'
+    time: '7:00 PM – 10:15 PM',
+    image: 'assets/images/artists/day9-aakanksha.jpg',
+    desc: 'Acclaimed Bollywood playback singer Aakanksha Sharma headlines Day 9 at Parade Ground. Popular Songs: “Jogi”, “Paani Paani”.'
   },
   {
     day: 'Day 10',
     date: '11 January 2027 (Monday)',
-    artist: 'Lagnajita Chakraborty & Grand Finale',
-    genre: 'Closing Ceremony, Awards & Star Night',
+    artist: 'Nikita Gandhi',
+    genre: 'Mumbai Playback Singer',
     stage: 'Mul Moncho (Main Stage)',
-    time: '6:00 PM – 10:30 PM',
-    image: 'assets/images/hero-dooars.jpg',
-    desc: 'Valedictory felicitation of artisans and forest conservationists followed by Lagnajita Chakraborty’s enchanting closing performance.'
+    time: '7:00 PM – 10:30 PM',
+    image: 'assets/images/artists/day10-nikita-gandhi.jpg',
+    desc: 'Chart-topping Mumbai playback singer Nikita Gandhi performs high-energy hits. Popular Songs: “Qaafirana”, “Jugnu”.'
+  },
+  {
+    day: 'Day 11',
+    date: '12 January 2027 (Tuesday • Grand Finale)',
+    artist: 'Kailash Kher',
+    genre: 'Mumbai Playback Singer & Sufi Legend',
+    stage: 'Mul Moncho (Main Stage)',
+    time: '6:30 PM – 10:30 PM',
+    image: 'assets/images/artists/day11-kailash-kher.jpg',
+    desc: 'Padma Shri Sufi & playback maestro Kailash Kher headlines the Grand Closing Night of 21st World Dooars Festival 2027. Popular Songs: “Teri Deewani”, “Saiyyan”.'
   }
 ];
 
@@ -288,13 +305,25 @@ function initArtistSlider() {
   let timerId = null;
 
   ARTIST_LINEUP.forEach((item, idx) => {
+    const mediaHtml = Array.isArray(item.images)
+      ? `<div class="artist-triptych">${item.images
+          .map(
+            (p) => `
+          <div class="triptych-panel">
+            <img src="${p.src}" alt="${p.label}" loading="lazy" />
+            <span>${p.label}</span>
+          </div>`
+          )
+          .join('')}</div>`
+      : `<img src="${item.image}" alt="${item.artist} — ${item.date}" loading="lazy" />`;
+
     // Slide markup
     const slide = document.createElement('div');
     slide.className = 'artist-slide';
     slide.innerHTML = `
       <div class="artist-photo-col">
-        <img src="${item.image}" alt="${item.artist} — ${item.date}" loading="lazy" />
-        <span class="artist-day-ribbon">${item.day} of 10</span>
+        ${mediaHtml}
+        <span class="artist-day-ribbon">${item.day} of 11</span>
       </div>
       <div class="artist-info-col">
         <span class="artist-date-badge">${item.date}</span>
@@ -313,7 +342,7 @@ function initArtistSlider() {
     const pill = document.createElement('button');
     pill.type = 'button';
     pill.className = `day-pill${idx === 0 ? ' active' : ''}`;
-    pill.textContent = `${item.day} • Jan ${2 + idx}`;
+    pill.textContent = item.pill || `${item.day} • Jan ${2 + idx}`;
     pill.addEventListener('click', () => goTo(idx));
     pillsWrap.appendChild(pill);
 
@@ -385,103 +414,55 @@ function initArtistSlider() {
 }
 
 /* --------------------------------------------------------------------------
-   5. ORGANIZING COMMITTEE MEMBERS (WITH IMAGES & POSTS)
+   5. ORGANIZING COMMITTEE MEMBERS (TEXT-ONLY CONTINUOUS SLIDER, NO IMAGES)
    -------------------------------------------------------------------------- */
 const COMMITTEE_MEMBERS = [
-  { name: '.......', post: 'Chief Patron & Chairman', dept: 'Dooars Utsav Governing Council', initials: 'CHAIR', bg: '#c2410c', accent: '#fde047', female: false },
-  { name: '.......', post: 'President', dept: 'Central Organizing Committee', initials: 'PRES', bg: '#ea580c', accent: '#fbbf24', female: false },
-  { name: '.......', post: 'General Secretary', dept: 'Administration & Coordination', initials: 'GEN SEC', bg: '#9a3412', accent: '#fb923c', female: false },
-  { name: '.......', post: 'Cultural Secretary', dept: 'Mul, Loko & Sishu Moncho', initials: 'CULT', bg: '#d97706', accent: '#fde68a', female: true },
-  { name: '.......', post: 'Vice President', dept: 'Tea Garden & Tribal Outreach', initials: 'VP', bg: '#b45309', accent: '#fbbf24', female: false },
-  { name: '.......', post: 'Treasurer', dept: 'Finance & Stall Revenue', initials: 'TRES', bg: '#7c2d12', accent: '#fde68a', female: false },
-  { name: '.......', post: 'Lokomoncho Convener', dept: 'Indigenous Folk Heritage', initials: 'LOKO', bg: '#c2410c', accent: '#fed7aa', female: true },
-  { name: '.......', post: 'Media & Fairground Convener', dept: 'Press, Security & Eco-Zone', initials: 'MEDIA', bg: '#9a3412', accent: '#fde047', female: false }
+  { hierarchy: 'Chairman', name: 'Smt. Mayuri Vasu, IAS', designation: 'District Magistrate, Alipurduar' },
+  { hierarchy: 'Vice-Chairman', name: 'Shri Amit Kumar Shaw, IPS', designation: 'Superintendent of Police, Alipurduar' },
+  { hierarchy: 'President', name: 'Shri Manoj Tigga', designation: 'Member of Parliament in the Loksabha from Alipurduars' },
+  { hierarchy: 'Working President', name: 'Dr. Shubham Maurya, IAS', designation: 'Additional District Magistrate (G), Alipurduar' },
+  { hierarchy: 'Working President', name: 'Shri Mintu Kundu', designation: 'Social Worker' },
+  { hierarchy: 'Vice-President', name: 'Shri Dipak Barman', designation: 'Minister In-Charge of School Education Department to the Govt. of West Bengal' },
+  { hierarchy: 'Vice-President', name: 'Shri Manoj Kumar Oraon', designation: 'Minister In-Charge of Forest Department to the Govt. of West Bengal' },
+  { hierarchy: 'Vice-President', name: 'Shri Bishal Lama', designation: 'Minister of State of Home & Hill Affairs Department to the Govt. of West Bengal' },
+  { hierarchy: 'Vice-President', name: 'Shri Paritosh Das', designation: 'Member of West Bengal Legislative Assembly from 12 Alipurduars Assembly Constituency' },
+  { hierarchy: 'Vice-President', name: 'Shri Laxuman Limbu', designation: 'Member of West Bengal Legislative Assembly from Madarihat Assembly Constituency' },
+  { hierarchy: 'Vice-President', name: 'Prof. Sarit Kumar Chowdhury', designation: 'Vice-Chancellor of Alipurduar University' },
+  { hierarchy: 'Vice-President', name: 'Shri Dhoniram Toto', designation: 'Writer' },
+  { hierarchy: 'General Secretary', name: 'Shri Mithu Das', designation: 'Teacher' },
+  { hierarchy: 'Secretary', name: 'Smt. Smriti Subba', designation: 'WBCS(EXE), Sub-Divisional Officer, Alipurduar' }
 ];
 
 function initCommitteeMembers() {
   const grid = document.getElementById('committeeGrid');
   if (!grid) return;
 
-  COMMITTEE_MEMBERS.forEach((m) => {
-    const imgSrc = createPortraitSvgDataUri(m.initials, m.bg, m.accent, m.female);
+  grid.innerHTML = '';
+  grid.classList.add('is-sliding');
+
+  const createCard = (m, isClone = false) => {
     const card = document.createElement('article');
     card.className = 'committee-card';
+    if (isClone) {
+      card.setAttribute('aria-hidden', 'true');
+      card.dataset.clone = 'true';
+    }
     card.innerHTML = `
-      <div class="committee-photo">
-        <img src="${imgSrc}" alt="${m.name} — ${m.post}" />
+      <div class="committee-card-top">
+        <span class="committee-post">${m.hierarchy}</span>
       </div>
       <h3>${m.name}</h3>
-      <span class="committee-post">${m.post}</span>
-      <p class="committee-dept">${m.dept}</p>
+      <p class="committee-dept">${m.designation}</p>
     `;
-    grid.appendChild(card);
-  });
+    return card;
+  };
+
+  COMMITTEE_MEMBERS.forEach((m) => grid.appendChild(createCard(m, false)));
+  COMMITTEE_MEMBERS.forEach((m) => grid.appendChild(createCard(m, true)));
 }
 
 /* --------------------------------------------------------------------------
-   6. OFFICIAL MESSAGE TABS & CONTINUOUS LEFT-TO-RIGHT SLIDER
-   -------------------------------------------------------------------------- */
-function initMessageTabs() {
-  const tabsWrap = document.getElementById('messageTabs');
-  const grid = document.getElementById('messagesGrid');
-  if (!tabsWrap || !grid) return;
-
-  const originalCards = Array.from(grid.querySelectorAll('.message-card'));
-  if (!originalCards.length) return;
-
-  function renderSlidingAll() {
-    grid.innerHTML = '';
-    grid.classList.add('is-sliding');
-    grid.classList.remove('is-single');
-
-    originalCards.forEach((card) => {
-      card.classList.remove('is-hidden');
-      grid.appendChild(card);
-    });
-
-    // Duplicate cards once for seamless infinite left-to-right marquee loop
-    originalCards.forEach((card) => {
-      const clone = card.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      clone.dataset.clone = 'true';
-      grid.appendChild(clone);
-    });
-  }
-
-  function renderFilteredSingle(target) {
-    grid.innerHTML = '';
-    grid.classList.remove('is-sliding');
-    grid.classList.add('is-single');
-
-    originalCards.forEach((card) => {
-      if (card.dataset.msg === target) {
-        card.classList.remove('is-hidden');
-        grid.appendChild(card);
-      }
-    });
-  }
-
-  tabsWrap.addEventListener('click', (e) => {
-    const btn = e.target.closest('.msg-tab');
-    if (!btn) return;
-    const target = btn.dataset.target;
-
-    tabsWrap.querySelectorAll('.msg-tab').forEach((t) => t.classList.remove('active'));
-    btn.classList.add('active');
-
-    if (target === 'all') {
-      renderSlidingAll();
-    } else {
-      renderFilteredSingle(target);
-    }
-  });
-
-  // Start immediately in continuous left-to-right sliding mode
-  renderSlidingAll();
-}
-
-/* --------------------------------------------------------------------------
-   7. GALLERY CONTINUOUS SLIDER, FILTER & LIGHTBOX MODAL
+   6. GALLERY CONTINUOUS SLIDER, FILTER & LIGHTBOX MODAL
    -------------------------------------------------------------------------- */
 function initGallery() {
   const filters = document.getElementById('galleryFilters');
@@ -556,39 +537,25 @@ function initGallery() {
 }
 
 /* --------------------------------------------------------------------------
-   8. CONTACT FORM SUBMISSION FEEDBACK
-   -------------------------------------------------------------------------- */
-function initContactForm() {
-  const form = document.getElementById('contactForm');
-  const feedback = document.getElementById('formFeedback');
-  if (!form || !feedback) return;
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('inqName')?.value.trim() || 'Visitor';
-    const topic = document.getElementById('inqTopic')?.value || 'Inquiry';
-    feedback.textContent = `Thank you, ${name}! Your "${topic}" message has been recorded for the Dooars Utsav 2027 Desk at Alipurduar.`;
-    form.reset();
-  });
-}
-
-/* --------------------------------------------------------------------------
-   9. LATEST 4 NOTICES (index.html) & FULL SEQUENTIAL ARCHIVE (notice.html)
+   8. LATEST 4 NOTICES (index.html) & FULL SEQUENTIAL ARCHIVE (notice.html)
    -------------------------------------------------------------------------- */
 function initNoticesBoards() {
   const notices = window.DOOARS_NOTICES || [];
-  if (!notices.length || typeof createNoticeRowElement !== 'function') return;
+  const emptyMarkup = '<p class="notice-empty">Official notices are being updated. Real notice images will be uploaded here soon.</p>';
 
-  const latestThreshold = notices.length >= 4 ? notices[notices.length - 4].seq : 1;
-
-  // Home page: display ONLY the latest 4 notices
+  // Home page: display ONLY the latest 4 notices (or clean empty placeholder)
   const latestBoard = document.getElementById('latestNoticesBoard');
   if (latestBoard) {
     latestBoard.innerHTML = '';
-    const latestFour = notices.slice(-4).reverse();
-    latestFour.forEach((item) => {
-      latestBoard.appendChild(createNoticeRowElement(item, latestThreshold));
-    });
+    if (!notices.length || typeof createNoticeRowElement !== 'function') {
+      latestBoard.innerHTML = emptyMarkup;
+    } else {
+      const latestThreshold = notices.length >= 4 ? notices[notices.length - 4].seq : 1;
+      const latestFour = notices.slice(-4).reverse();
+      latestFour.forEach((item) => {
+        latestBoard.appendChild(createNoticeRowElement(item, latestThreshold));
+      });
+    }
   }
 
   // Dedicated notice.html page: display ALL notices in sequential order
@@ -601,15 +568,24 @@ function initNoticesBoards() {
   const countStatus = document.getElementById('noticeCountStatus');
 
   let activeCat = 'all';
-  let ascending = true; // Sequential #01 -> #08 by default
+  let ascending = true;
 
   function renderArchive() {
+    if (!notices.length || typeof createNoticeRowElement !== 'function') {
+      archiveBoard.innerHTML = emptyMarkup;
+      if (countStatus) {
+        countStatus.textContent = '0 official notices published right now • Real notice images coming soon';
+      }
+      return;
+    }
+
+    const latestThreshold = notices.length >= 4 ? notices[notices.length - 4].seq : 1;
     const query = (searchInput?.value || '').trim().toLowerCase();
     const sorted = ascending ? [...notices].sort((a, b) => a.seq - b.seq) : [...notices].sort((a, b) => b.seq - a.seq);
 
     const filtered = sorted.filter((item) => {
       const catOk = activeCat === 'all' || item.category === activeCat;
-      const hay = `${item.code} ${item.title} ${item.summary} ${item.tag} ${item.date}`.toLowerCase();
+      const hay = `${item.code || ''} Notice #${String(item.seq).padStart(2, '0')} ${item.title} ${item.summary} ${item.tag} ${item.date}`.toLowerCase();
       const queryOk = !query || hay.includes(query);
       return catOk && queryOk;
     });
@@ -622,7 +598,7 @@ function initNoticesBoards() {
     }
 
     if (countStatus) {
-      const dirLabel = ascending ? 'Sequential (#01 → #08)' : 'Latest First (#08 → #01)';
+      const dirLabel = ascending ? 'Sequential (Oldest First)' : 'Latest First';
       countStatus.textContent = `Showing ${filtered.length} of ${notices.length} official notices • ${dirLabel}`;
     }
   }
@@ -641,10 +617,136 @@ function initNoticesBoards() {
   orderToggle?.addEventListener('click', () => {
     ascending = !ascending;
     orderToggle.textContent = ascending
-      ? 'Order: Sequential (#01 → #08)'
-      : 'Order: Latest First (#08 → #01)';
+      ? 'Order: Sequential (Oldest First)'
+      : 'Order: Latest First';
     renderArchive();
   });
 
   renderArchive();
+}
+
+/* --------------------------------------------------------------------------
+   10. REAL DOOARS FOREST & WILDLIFE SLIDER (Jaldapara, Buxa, Jayanti, Chilapata)
+   -------------------------------------------------------------------------- */
+function initWildlifeSlider() {
+  const slider = document.getElementById('wildlifeSlider');
+  const track = document.getElementById('wildlifeTrack');
+  const dotsWrap = document.getElementById('wildlifeDots');
+  const prevBtn = document.getElementById('wildlifePrev');
+  const nextBtn = document.getElementById('wildlifeNext');
+  if (!slider || !track || !dotsWrap) return;
+
+  const slides = track.querySelectorAll('.wildlife-slide');
+  if (!slides.length) return;
+
+  let current = 0;
+  let timer = null;
+
+  slides.forEach((_, idx) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = `wildlife-dot${idx === 0 ? ' active' : ''}`;
+    dot.setAttribute('aria-label', `View Dooars forest slide ${idx + 1}`);
+    dot.addEventListener('click', () => {
+      goTo(idx);
+      restart();
+    });
+    dotsWrap.appendChild(dot);
+  });
+
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    dotsWrap.querySelectorAll('.wildlife-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  function start() {
+    stop();
+    timer = setInterval(() => goTo(current + 1), 4500);
+  }
+
+  function stop() {
+    if (timer) clearInterval(timer);
+  }
+
+  function restart() {
+    start();
+  }
+
+  prevBtn?.addEventListener('click', () => {
+    goTo(current - 1);
+    restart();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    goTo(current + 1);
+    restart();
+  });
+
+  slider.addEventListener('mouseenter', stop);
+  slider.addEventListener('mouseleave', start);
+
+  let touchX = 0;
+  track.addEventListener('touchstart', (e) => {
+    touchX = e.touches[0].clientX;
+  }, { passive: true });
+  track.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 40) {
+      goTo(dx < 0 ? current + 1 : current - 1);
+      restart();
+    }
+  });
+
+  start();
+}
+
+/* ==========================================================================
+   9. WEBSITE OPEN STALL BOOKING POPUP & SIDE SMALL PROMO WIDGET
+   ========================================================================== */
+function initPromoPopup() {
+  const modal = document.getElementById('promoPopupModal');
+  const closeBtn = document.getElementById('promoPopupClose');
+  const dismissBtn = document.getElementById('promoPopupDismissBtn');
+  const bookBtn = document.getElementById('promoPopupBookBtn');
+  const backdrop = modal?.querySelector('[data-promo-close]');
+  const sideWidget = document.getElementById('sidePromoSection');
+  const sideOpenBtn = document.getElementById('sidePromoOpenBtn');
+  const sideCloseBtn = document.getElementById('sidePromoClose');
+
+  if (!modal) return;
+
+  const openModal = () => {
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  // Automatically display the Stall Booking & Rate Chart popup when the website opens
+  setTimeout(openModal, 250);
+
+  closeBtn?.addEventListener('click', closeModal);
+  dismissBtn?.addEventListener('click', closeModal);
+  backdrop?.addEventListener('click', closeModal);
+  bookBtn?.addEventListener('click', closeModal);
+
+  sideOpenBtn?.addEventListener('click', openModal);
+  sideCloseBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sideWidget?.classList.add('is-hidden');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) {
+      closeModal();
+    }
+  });
 }
