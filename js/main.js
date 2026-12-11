@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNoticesBoards();
   initGallery();
   initPromoPopup();
+  initFeedbackKeepNotes();
 });
 
 /* --------------------------------------------------------------------------
@@ -762,6 +763,112 @@ function initPromoPopup() {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('open')) {
       closeModal();
+    }
+  });
+}
+
+/* ==========================================================================
+   10. VISITOR FEEDBACK — PRIVATE KEEP NOTES (ADMIN ONLY)
+   ========================================================================== */
+function initFeedbackKeepNotes() {
+  const form = document.getElementById('feedbackKeepForm');
+  const titleInput = document.getElementById('keepNoteTitle');
+  const bodyInput = document.getElementById('keepNoteBody');
+  const honeyInput = document.getElementById('keepHoney');
+  const submitBtn = document.getElementById('keepSubmitBtn');
+  const statusEl = document.getElementById('keepFormStatus');
+  if (!form || !titleInput || !bodyInput) return;
+
+  const ADMIN_EMAIL = 'dooarsutsav.apd2027@gmail.com';
+  const COLOR_CLASSES = ['keep-yellow', 'keep-mint', 'keep-peach', 'keep-sky', 'keep-lavender'];
+
+  let selectedColor = 'keep-yellow';
+  let selectedTag = 'Suggestion';
+
+  form.querySelectorAll('.keep-color-dot').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextColor = btn.dataset.color;
+      if (!COLOR_CLASSES.includes(nextColor)) return;
+      selectedColor = nextColor;
+      form.classList.remove(...COLOR_CLASSES);
+      form.classList.add(selectedColor);
+      form.querySelectorAll('.keep-color-dot').forEach((d) => d.classList.toggle('is-selected', d === btn));
+    });
+  });
+
+  form.querySelectorAll('.keep-chip').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      selectedTag = btn.dataset.tag || 'Suggestion';
+      form.querySelectorAll('.keep-chip').forEach((c) => c.classList.toggle('is-active', c === btn));
+    });
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (honeyInput && honeyInput.value.trim() !== '') return;
+
+    const sender = titleInput.value.trim() || 'Anonymous Visitor';
+    const message = bodyInput.value.trim();
+
+    if (!message) {
+      if (statusEl) statusEl.textContent = 'Please write a short feedback note before sending.';
+      bodyInput.focus();
+      return;
+    }
+
+    const mailSubject = encodeURIComponent(`[Dooars Utsav 2027 ${selectedTag}] Feedback from ${sender}`);
+    const mailBody = encodeURIComponent(`From: ${sender}\nCategory: ${selectedTag}\n\n${message}`);
+    const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+    if (statusEl) statusEl.textContent = 'Sending your feedback...';
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: sender,
+          category: selectedTag,
+          message,
+          submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+          _subject: `Dooars Utsav 2027 [${selectedTag}] Feedback from ${sender}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: ''
+        })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === 'true' || data.success === true)) {
+        if (statusEl) {
+          statusEl.textContent = 'Thank you! Your feedback note has been sent.';
+        }
+        titleInput.value = '';
+        bodyInput.value = '';
+      } else {
+        throw new Error(data.message || 'Direct email fallback');
+      }
+    } catch (err) {
+      const errMsg = String(err?.message || '').toLowerCase();
+      if (statusEl) {
+        if (errMsg.includes('activation') || errMsg.includes('confirm')) {
+          statusEl.innerHTML = `Activation email sent to ${ADMIN_EMAIL} — please confirm it once, or <a href="${mailtoHref}">send via Email &rarr;</a>`;
+        } else {
+          statusEl.innerHTML = `Could not send directly. <a href="${mailtoHref}">Send via Email &rarr;</a>`;
+        }
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Note';
+      }
     }
   });
 }

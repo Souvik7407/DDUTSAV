@@ -3300,3 +3300,226 @@ a {
     font-size: 0.72rem;
   }
 }
+
+/* ==========================================================================
+   10. VISITOR FEEDBACK — COMPACT KEEP NOTES DESIGN
+   ========================================================================== */
+.feedback-keep-section {
+  padding: 38px 0 46px;
+  background: linear-gradient(180deg, #fffaf0 0%, #fffbeb 100%);
+  border-top: 1px solid rgba(194, 65, 12, 0.12);
+}
+
+.keep-section-head {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 22px;
+}
+
+.keep-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fcd34d;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.keep-section-head h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  color: var(--forest-900);
+  margin-bottom: 4px;
+}
+
+.keep-section-head p {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.keep-layout {
+  display: grid;
+  grid-template-columns: minmax(270px, 340px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.keep-layout-single {
+  grid-template-columns: minmax(0, 480px);
+  justify-content: center;
+}
+
+.keep-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Keep pastel card colors */
+.keep-yellow { background: #fff8c5; border-color: #f3e27a; }
+.keep-mint { background: #e2f9d3; border-color: #b7e89b; }
+.keep-peach { background: #ffead5; border-color: #f9c48d; }
+.keep-sky { background: #e0f4fa; border-color: #a6dced; }
+.keep-lavender { background: #f2e7fe; border-color: #d6b6fb; }
+
+.keep-composer {
+  border-radius: 12px;
+  border: 1px solid #f3e27a;
+  padding: 12px 14px;
+  box-shadow: 0 3px 10px rgba(67, 20, 7, 0.09);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.keep-composer:focus-within {
+  box-shadow: 0 6px 18px rgba(67, 20, 7, 0.14);
+}
+
+.keep-composer-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.keep-input-title,
+.keep-input-body {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  color: #202124;
+  outline: none;
+}
+
+.keep-input-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 2px 0;
+}
+
+.keep-input-title::placeholder,
+.keep-input-body::placeholder {
+  color: rgba(32, 33, 36, 0.56);
+}
+
+.keep-pin-badge {
+  font-size: 0.9rem;
+  opacity: 0.72;
+  user-select: none;
+}
+
+.keep-input-body {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  resize: vertical;
+  min-height: 58px;
+  padding: 2px 0 6px;
+}
+
+.keep-composer-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+
+.keep-chip {
+  border: 1px solid rgba(32, 33, 36, 0.18);
+  background: rgba(255, 255, 255, 0.55);
+  color: #3c4043;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.keep-chip.is-active {
+  background: #7c2d12;
+  border-color: #7c2d12;
+  color: #fff;
+}
+
+.keep-composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(32, 33, 36, 0.16);
+}
+
+.keep-color-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.keep-color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(32, 33, 36, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.keep-color-dot:hover {
+  transform: scale(1.12);
+}
+
+.keep-color-dot.is-selected {
+  border-color: #202124;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85) inset;
+  transform: scale(1.12);
+}
+
+.keep-submit-btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #c2410c;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.keep-submit-btn:hover {
+  background: #9a3412;
+  transform: translateY(-1px);
+}
+
+.keep-form-status {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: #3c4043;
+  min-height: 1em;
+}
+
+.keep-form-status a {
+  color: #9a3412;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .feedback-keep-section {
+    padding: 30px 0 36px;
+  }
+}
