@@ -775,6 +775,8 @@ function initFeedbackKeepNotes() {
   const titleInput = document.getElementById('keepNoteTitle');
   const bodyInput = document.getElementById('keepNoteBody');
   const honeyInput = document.getElementById('keepHoney');
+  const hiddenSubject = document.getElementById('keepHiddenSubject');
+  const hiddenCategory = document.getElementById('keepHiddenCategory');
   const submitBtn = document.getElementById('keepSubmitBtn');
   const statusEl = document.getElementById('keepFormStatus');
   if (!form || !titleInput || !bodyInput) return;
@@ -799,6 +801,7 @@ function initFeedbackKeepNotes() {
   form.querySelectorAll('.keep-chip').forEach((btn) => {
     btn.addEventListener('click', () => {
       selectedTag = btn.dataset.tag || 'Suggestion';
+      if (hiddenCategory) hiddenCategory.value = selectedTag;
       form.querySelectorAll('.keep-chip').forEach((c) => c.classList.toggle('is-active', c === btn));
     });
   });
@@ -816,6 +819,25 @@ function initFeedbackKeepNotes() {
       return;
     }
 
+    if (hiddenCategory) hiddenCategory.value = selectedTag;
+    if (hiddenSubject) {
+      hiddenSubject.value = `Dooars Utsav 2027 [${selectedTag}] Feedback from ${sender}`;
+    }
+
+    const submitStandardForm = () => {
+      form.target = '_blank';
+      form.submit();
+      if (statusEl) {
+        statusEl.textContent = 'Submitted via FormSubmit in a new tab. Check your email for confirmation.';
+      }
+    };
+
+    // File protocol (opening index.html directly from disk) blocks AJAX CORS; use standard form POST
+    if (window.location.protocol === 'file:') {
+      submitStandardForm();
+      return;
+    }
+
     const mailSubject = encodeURIComponent(`[Dooars Utsav 2027 ${selectedTag}] Feedback from ${sender}`);
     const mailBody = encodeURIComponent(`From: ${sender}\nCategory: ${selectedTag}\n\n${message}`);
     const mailtoHref = `mailto:${ADMIN_EMAIL}?subject=${mailSubject}&body=${mailBody}`;
@@ -827,22 +849,17 @@ function initFeedbackKeepNotes() {
     if (statusEl) statusEl.textContent = 'Sending your feedback...';
 
     try {
+      const formData = new FormData(form);
+      formData.set('name', sender);
+      formData.set('category', selectedTag);
+      formData.set('submitted_at', new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }));
+
       const res = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json'
         },
-        body: JSON.stringify({
-          name: sender,
-          category: selectedTag,
-          message,
-          submitted_at: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
-          _subject: `Dooars Utsav 2027 [${selectedTag}] Feedback from ${sender}`,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: ''
-        })
+        body: formData
       });
 
       const data = await res.json().catch(() => ({}));
@@ -853,16 +870,17 @@ function initFeedbackKeepNotes() {
         titleInput.value = '';
         bodyInput.value = '';
       } else {
-        throw new Error(data.message || 'Direct email fallback');
+        throw new Error(data.message || `HTTP ${res.status}`);
       }
     } catch (err) {
-      const errMsg = String(err?.message || '').toLowerCase();
+      const errMsg = String(err?.message || '');
+      const needsActivation = /activat|confirm/i.test(errMsg);
       if (statusEl) {
-        if (errMsg.includes('activation') || errMsg.includes('confirm')) {
-          statusEl.innerHTML = `Activation email sent to ${ADMIN_EMAIL} — please confirm it once, or <a href="${mailtoHref}">send via Email &rarr;</a>`;
-        } else {
-          statusEl.innerHTML = `Could not send directly. <a href="${mailtoHref}">Send via Email &rarr;</a>`;
-        }
+        const prefix = needsActivation
+          ? 'One-time email activation needed: '
+          : 'Could not send inline. ';
+        statusEl.innerHTML = `${prefix}<button type="button" class="keep-fallback-btn" id="keepDirectPostBtn">Send via FormSubmit &rarr;</button> or <a href="${mailtoHref}">Email App &rarr;</a>`;
+        document.getElementById('keepDirectPostBtn')?.addEventListener('click', submitStandardForm);
       }
     } finally {
       if (submitBtn) {
