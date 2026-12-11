@@ -414,23 +414,21 @@ function initArtistSlider() {
 }
 
 /* --------------------------------------------------------------------------
-   5. ORGANIZING COMMITTEE MEMBERS (TEXT-ONLY CONTINUOUS SLIDER, NO IMAGES)
+   5. ORGANIZING COMMITTEE MEMBERS (CONTINUOUS SLIDER)
    -------------------------------------------------------------------------- */
 const COMMITTEE_MEMBERS = [
-  { hierarchy: 'Chairman', name: 'Smt. Mayuri Vasu, IAS', designation: 'District Magistrate, Alipurduar' },
-  { hierarchy: 'Vice-Chairman', name: 'Shri Amit Kumar Shaw, IPS', designation: 'Superintendent of Police, Alipurduar' },
-  { hierarchy: 'President', name: 'Shri Manoj Tigga', designation: 'Member of Parliament in the Loksabha from Alipurduars' },
-  { hierarchy: 'Working President', name: 'Dr. Shubham Maurya, IAS', designation: 'Additional District Magistrate (G), Alipurduar' },
-  { hierarchy: 'Working President', name: 'Shri Mintu Kundu', designation: 'Social Worker' },
-  { hierarchy: 'Vice-President', name: 'Shri Dipak Barman', designation: 'Minister In-Charge of School Education Department to the Govt. of West Bengal' },
-  { hierarchy: 'Vice-President', name: 'Shri Manoj Kumar Oraon', designation: 'Minister In-Charge of Forest Department to the Govt. of West Bengal' },
-  { hierarchy: 'Vice-President', name: 'Shri Bishal Lama', designation: 'Minister of State of Home & Hill Affairs Department to the Govt. of West Bengal' },
-  { hierarchy: 'Vice-President', name: 'Shri Paritosh Das', designation: 'Member of West Bengal Legislative Assembly from 12 Alipurduars Assembly Constituency' },
-  { hierarchy: 'Vice-President', name: 'Shri Laxuman Limbu', designation: 'Member of West Bengal Legislative Assembly from Madarihat Assembly Constituency' },
-  { hierarchy: 'Vice-President', name: 'Prof. Sarit Kumar Chowdhury', designation: 'Vice-Chancellor of Alipurduar University' },
-  { hierarchy: 'Vice-President', name: 'Shri Dhoniram Toto', designation: 'Writer' },
-  { hierarchy: 'General Secretary', name: 'Shri Mithu Das', designation: 'Teacher' },
-  { hierarchy: 'Secretary', name: 'Smt. Smriti Subba', designation: 'WBCS(EXE), Sub-Divisional Officer, Alipurduar' }
+  { hierarchy: 'Chairman', name: 'Smt. Mayuri Vasu, IAS', designation: 'District Magistrate, Alipurduar', image: 'assets/images/dm-mayuri-vasu.jpg' },
+  { hierarchy: 'Vice-Chairman', name: 'Shri Amit Kumar Shaw, IPS', designation: 'Superintendent of Police, Alipurduar', image: 'assets/images/sp-amit-kumar-shaw.jpg' },
+  { hierarchy: 'President', name: 'Shri Manoj Tigga', designation: 'Member of Parliament in the Loksabha from Alipurduars', image: 'assets/images/mp-manoj-tigga.jpg' },
+  { hierarchy: 'Working President', name: 'Dr. Shubham Maurya, IAS', designation: 'Additional District Magistrate (G), Alipurduar', image: 'assets/images/adm-shubham-maurya.jpg' },
+  { hierarchy: 'Vice-President', name: 'Shri Dipak Barman', designation: 'Minister In-Charge of School Education Department to the Govt. of West Bengal', image: 'assets/images/minister-dipak-barman.jpg' },
+  { hierarchy: 'Vice-President', name: 'Shri Manoj Kumar Oraon', designation: 'Minister In-Charge of Forest Department to the Govt. of West Bengal', image: 'assets/images/minister-manoj-oraon.jpg' },
+  { hierarchy: 'Vice-President', name: 'Shri Bishal Lama', designation: 'Minister of State of Home & Hill Affairs Department to the Govt. of West Bengal', image: 'assets/images/minister-bishal-lama.jpg' },
+  { hierarchy: 'Vice-President', name: 'Shri Paritosh Das', designation: 'Member of West Bengal Legislative Assembly from 12 Alipurduars Assembly Constituency', image: 'assets/images/mla-paritosh-das.jpg' },
+  { hierarchy: 'Vice-President', name: 'Shri Laxuman Limbu', designation: 'Member of West Bengal Legislative Assembly from Madarihat Assembly Constituency', image: 'assets/images/mla-laxuman-limbu.jpg' },
+  { hierarchy: 'Vice-President', name: 'Prof. Sarit Kumar Chowdhury', designation: 'Vice-Chancellor of Alipurduar University', image: 'assets/images/vc-sarit-chowdhury.jpg' },
+  { hierarchy: 'General Secretary', name: 'Shri Mithu Das', designation: 'Teacher', image: 'assets/images/gs-mithu-das.jpg' },
+  { hierarchy: 'Secretary', name: 'Smt. Smriti Subba', designation: 'WBCS(EXE), Sub-Divisional Officer, Alipurduar', image: 'assets/images/sdo-smriti-subba.jpg' }
 ];
 
 function initCommitteeMembers() {
@@ -442,18 +440,35 @@ function initCommitteeMembers() {
 
   const createCard = (m, isClone = false) => {
     const card = document.createElement('article');
-    card.className = 'committee-card';
+    card.className = m.image ? 'committee-card has-photo' : 'committee-card';
     if (isClone) {
       card.setAttribute('aria-hidden', 'true');
       card.dataset.clone = 'true';
     }
-    card.innerHTML = `
-      <div class="committee-card-top">
-        <span class="committee-post">${m.hierarchy}</span>
-      </div>
-      <h3>${m.name}</h3>
-      <p class="committee-dept">${m.designation}</p>
-    `;
+    if (m.image) {
+      card.innerHTML = `
+        <div class="committee-card-header">
+          <div class="committee-avatar">
+            <img src="${m.image}" alt="${m.name} — ${m.hierarchy}" loading="lazy" />
+          </div>
+          <div class="committee-card-meta">
+            <div class="committee-card-top">
+              <span class="committee-post">${m.hierarchy}</span>
+            </div>
+            <h3>${m.name}</h3>
+          </div>
+        </div>
+        <p class="committee-dept">${m.designation}</p>
+      `;
+    } else {
+      card.innerHTML = `
+        <div class="committee-card-top">
+          <span class="committee-post">${m.hierarchy}</span>
+        </div>
+        <h3>${m.name}</h3>
+        <p class="committee-dept">${m.designation}</p>
+      `;
+    }
     return card;
   };
 
